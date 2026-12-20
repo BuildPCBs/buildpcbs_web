@@ -1,0 +1,562 @@
+[
+  {
+    "slug": "dnp-components-bom-placement-files",
+    "title": "DNP components: reconcile the BOM and placement files",
+    "description": "Keep optional parts out of the assembly run without losing their PCB footprints. Reconcile reference designators across your BOM, placement file and drawing.",
+    "primaryQuery": "DNP components BOM placement file",
+    "intent": "Resolve a specific assembly-variant mismatch; the existing tutorial only names BOM and position exports.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Resolve a specific assembly-variant mismatch; the existing tutorial only names BOM and position exports.",
+    "editorialDate": "2026-12-11",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "KiCad 9 schematic attributes",
+        "https://docs.kicad.org/9.0/en/eeschema/eeschema.html"
+      ],
+      [
+        "KiCad 9 placement export options",
+        "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "A footprint can exist without a fitted component",
+        "paragraphs": [
+          "DNP means do not populate. In KiCad, it is different from excluding a symbol from the board: an optional component can retain its pads while being omitted from the fitted assembly. Excluding a component from the BOM is another separate attribute. Treat these as explicit production decisions rather than interchangeable ways to hide a part.",
+          "Imagine a sensor board with an optional indicator at D4. One version fits the indicator; another leaves its pads empty. The copper can be identical, but the assembly instruction cannot simply say “use the latest files”. Name the intended configuration before generating either export."
+        ]
+      },
+      {
+        "heading": "Compare designators, not just quantities",
+        "paragraphs": [
+          "For this example, write the expected fitted set as R1, R2, C1 and U1, with D4 on a separate not-fitted list. Expand grouped BOM rows into individual designators for the review. Compare that set with the placement export and the assembly drawing. A quantity of four in both files is not proof that the same four parts are selected.",
+          "KiCad placement exports offer DNP filtering, and their other inclusion settings also affect the result. Check the generated file itself. A drawing with D4 crossed out and a placement row still instructing the machine to place D4 is an unresolved contradiction, even if both exports came from the same project."
+        ]
+      },
+      {
+        "heading": "Keep manual assembly distinct from an empty position",
+        "paragraphs": [
+          "A connector intended for later hand fitting is not necessarily absent from the finished product. Record who fits it and at which stage. Ask the assembler whether its required BOM includes those manual parts and how it wants omitted placements represented; supplier workflows differ.",
+          "Release a named assembly configuration with its fitted list, explicit exceptions and drawing together. If D4 changes state after approval, regenerate the affected outputs and withdraw the superseded package. The useful completion criterion is that another person can determine what goes on every footprint without asking which spreadsheet is current."
+        ]
+      }
+    ],
+    "checklist": [
+      "Name the configuration on the assembly drawing.",
+      "Expand grouped references and compare fitted sets.",
+      "Resolve every DNP/manual-fit exception before release."
+    ],
+    "diagram": [
+      "Footprint exists",
+      "Fit or DNP decision",
+      "BOM + placement agree"
+    ],
+    "metaTitle": "DNP parts: BOM and placement-file checks | BuildPCBs"
+  },
+  {
+    "slug": "finished-hole-size-versus-drill-tool",
+    "title": "Finished hole size versus drill tool size in a PCB order",
+    "description": "Specify the opening a pin must fit, distinguish plated and non-plated holes, and ask the fabricator how drill data and tolerances are interpreted.",
+    "primaryQuery": "finished hole size vs drill size PCB",
+    "intent": "Specify mechanical fit and supplier interpretation; the tutorial only lists drill and annular-ring checks.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Specify mechanical fit and supplier interpretation; the tutorial only lists drill and annular-ring checks.",
+    "editorialDate": "2026-12-12",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "Eurocircuits data preparation: tool and finished sizes",
+        "https://www.eurocircuits.com/content/uploads/2024/05/ec2015/ecImage/pages/frontend-data-preparation/eurocircuits-frontend%20data%20preparation%20white%20paper.pdf"
+      ],
+      [
+        "JLCPCB through-hole design discussion",
+        "https://jlcpcb.com/blog/through-hole-soldering-guide"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Start with the required finished opening",
+        "paragraphs": [
+          "A plated hole has conductive material deposited on its wall. The production drill tool and the resulting finished opening are therefore different quantities. Fabricators compensate within their process; a designer should establish how that fabricator interprets the submitted hole data before adding any allowance.",
+          "The question for a connector is whether its maximum lead geometry fits the minimum permitted finished opening. Read the actual component drawing, including pin shape and tolerances. A square pin needs more consideration than comparing its side length with a circular hole diameter. Do not select a footprint because its nominal pitch alone matches."
+        ]
+      },
+      {
+        "heading": "State plating and fit separately",
+        "paragraphs": [
+          "Make a hole table with designator or location, plated/non-plated status, required finished dimension and tolerance where necessary. Keep a mounting hole distinct from an electrical pin hole. If the drawing calls for a close mechanical fit, identify that requirement explicitly rather than assuming the general drill tolerance will deliver it.",
+          "For an illustrative review, suppose a mechanical drawing requires a minimum opening of 1.00 mm. A nominal 1.00 mm entry is insufficient evidence of fit if the accepted tolerance permits an undersize result. Work from the agreed lower limit and the maximum mating feature. This is a tolerance exercise, not a recommendation for a particular connector."
+        ]
+      },
+      {
+        "heading": "Do not compensate twice",
+        "paragraphs": [
+          "Ask one clear question before ordering: does the submitted drill diameter represent the finished hole, and what tolerance applies to this hole type? Keep the answer with the release drawing. Avoid enlarging all holes in CAD based on a remembered plating figure; the manufacturer may already make that adjustment.",
+          "After a footprint change, inspect the drill output and copper pads together. Enlarging a hole can affect the surrounding copper. A fit correction is complete only when the hole, pad and selected manufacturing rules have all been reviewed, not when the connector appears plausible in a 3D preview."
+        ]
+      }
+    ],
+    "checklist": [
+      "Read the maximum lead or mating-feature dimensions.",
+      "Identify plated and non-plated holes.",
+      "Confirm the fabricator’s size interpretation and tolerances."
+    ],
+    "diagram": [
+      "Required fit",
+      "Finished opening",
+      "Fabricator tool choice"
+    ],
+    "metaTitle": "Finished PCB hole size vs drill tool size | BuildPCBs"
+  },
+  {
+    "slug": "solder-mask-versus-paste-layer",
+    "title": "Solder mask versus paste layer: send the right stencil data",
+    "description": "Understand why an exposed pad does not always need solder paste. Review mask openings and stencil apertures separately before ordering a stencil.",
+    "primaryQuery": "solder mask vs paste layer stencil",
+    "intent": "Resolve which artwork controls exposed copper and stencil printing; not covered by the existing manufacturing-file inventory.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Resolve which artwork controls exposed copper and stencil printing; not covered by the existing manufacturing-file inventory.",
+    "editorialDate": "2026-12-13",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "Eurocircuits soldermask data",
+        "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/soldermask/"
+      ],
+      [
+        "JLCPCB stencil order instructions",
+        "https://jlcpcb.com/help/article/instructions-for-stencil-order"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Two drawings answer different questions",
+        "paragraphs": [
+          "Solder mask data defines openings in the board coating. Paste data defines the apertures used for applying solder paste through a stencil. They may look similar around surface-mount pads, but one controls exposed board surfaces and the other controls a printing operation. A filename containing “mask” is not enough to identify the intended job.",
+          "Take a board with a surface-mount resistor and a bare test pad. Both may need exposed copper. Only the resistor pads may need paste for the planned assembly process. Copying every mask opening into the stencil would erase that distinction. Review the intended treatment of each feature rather than expecting identical layers."
+        ]
+      },
+      {
+        "heading": "Review one side at a time",
+        "paragraphs": [
+          "Open the exported top copper, top mask and top paste files in a viewer. Choose an ordinary component, then a deliberately unusual feature such as a test pad. State what should remain covered, what should be exposed, and where paste should be deposited. Repeat the exercise for the bottom side if it will be printed.",
+          "Do not change aperture dimensions merely to make all outlines coincide. The stencil process may require adjustments selected with the assembler. JLCPCB’s order instructions, for example, describe default aperture processing and ask customers to identify exceptions. That is a supplier-specific process to confirm, not a universal setting for every order."
+        ]
+      },
+      {
+        "heading": "Make the stencil request unambiguous",
+        "paragraphs": [
+          "Label the requested side and identify the approved paste artwork. If the supplier proposes altering apertures, retain the reviewed drawing with the order. A general note saying “follow Gerbers” can be ambiguous when the archive contains several similar-looking layers and multiple revisions.",
+          "The next useful action is a three-column feature review: exposed copper required, paste required, final artwork checked. Fill it for the resistor, test pad and any unpopulated footprint. This small exercise catches a mistaken layer choice without turning the review into a full redesign of the soldering process."
+        ]
+      }
+    ],
+    "checklist": [
+      "Separate mask openings from paste apertures.",
+      "Check a normal pad and an intentional exception.",
+      "Identify the approved side and stencil artwork."
+    ],
+    "diagram": [
+      "Mask: expose copper",
+      "Paste: print solder",
+      "Review independently"
+    ],
+    "metaTitle": "Solder mask vs paste layer for stencil orders | BuildPCBs"
+  },
+  {
+    "slug": "connector-pin-one-top-bottom-view",
+    "title": "Check connector pin 1 across top and bottom PCB views",
+    "description": "Avoid mirrored connector reviews by tracing one numbered pad from the datasheet to the schematic, footprint and assembly drawing.",
+    "primaryQuery": "PCB connector pin 1 top bottom view",
+    "intent": "Resolve viewpoint and pin-numbering mistakes rather than repeat placement/routing basics.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Resolve viewpoint and pin-numbering mistakes rather than repeat placement/routing basics.",
+    "editorialDate": "2026-12-14",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "KiCad footprint fabrication and pin-one conventions",
+        "https://klc.kicad.org/footprint/f5/f5.2/"
+      ],
+      [
+        "JLCPCB placement confirmation guide",
+        "https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Write down the viewing direction",
+        "paragraphs": [
+          "A connector drawing can show its mating face, mounting face or a view from above. A PCB editor and an assembly drawing can present another viewpoint. Two pictures that seem reversed are not necessarily contradictory until their viewing directions are known. Start by labelling which face is being observed.",
+          "For a bottom-mounted connector, resist the urge to mentally mirror the entire drawing and declare it checked. Select pin 1 in the manufacturer’s drawing, then identify pad 1 in the footprint. Follow one connection through the schematic to the pad number. This creates a testable chain instead of relying on the outline looking familiar."
+        ]
+      },
+      {
+        "heading": "Separate pin number from a polarity symbol",
+        "paragraphs": [
+          "KiCad’s fabrication-layer conventions include a pin-one or orientation indication. Assembly markings should remain clear after placement and should agree with the selected component. A designator such as J1 identifies a connector, but it does not establish which terminal is pin 1.",
+          "Use an illustrative four-pin connector review: record the signal on pin 1, the pin at the opposite end and the physical latch or key position. Those three facts give the reviewer independent checks. Do not infer numbering from cable colours, an image of a similar connector or a marketplace photograph."
+        ]
+      },
+      {
+        "heading": "Confirm the supplier’s production view",
+        "paragraphs": [
+          "Compare the assembly drawing with the supplier’s placement review for the actual order. Rotation conventions and preview behaviour depend on the tool and service. If a preview looks wrong, ask which approved production file controls placement before changing a numeric rotation to make the picture look right.",
+          "Attach a marked drawing that states board side, viewing direction, pin 1 and the connector’s exact part number. Resolve any disagreement before assembly approval. This review is finished when someone who did not create the layout can point to the same physical terminal from the drawing and the part datasheet."
+        ]
+      }
+    ],
+    "checklist": [
+      "Label mating/top/bottom viewing direction.",
+      "Trace pin 1 through symbol and footprint numbers.",
+      "Confirm the actual production placement drawing."
+    ],
+    "diagram": [
+      "Datasheet viewpoint",
+      "Numbered PCB pad",
+      "Assembly orientation"
+    ],
+    "metaTitle": "Connector pin 1: top and bottom PCB views | BuildPCBs"
+  },
+  {
+    "slug": "footprint-courtyard-body-clearance",
+    "title": "A footprint courtyard is not the component body outline",
+    "description": "Use fabrication and courtyard layers for different checks, and allow room for mating connectors, tools and enclosure features.",
+    "primaryQuery": "PCB courtyard vs component body outline",
+    "intent": "Examine mechanical access beyond the tutorial’s general component-placement advice.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Examine mechanical access beyond the tutorial’s general component-placement advice.",
+    "editorialDate": "2026-12-15",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "KiCad courtyard conventions",
+        "https://klc.kicad.org/footprint/f5/f5.3/"
+      ],
+      [
+        "KiCad getting started: footprint graphics",
+        "https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Check the body and the space around it",
+        "paragraphs": [
+          "A fabrication outline represents the component’s mechanical shape. A courtyard reserves surrounding space for placement and clearance. KiCad’s library conventions distinguish those purposes and specifically include mating clearance where required for connectors. An outline collision and an access problem are related, but they are different review questions.",
+          "Imagine two connectors whose plastic bodies fit side by side. The plugs may still collide, or a latch may become impossible to press. A board can satisfy a simple body-overlap check and remain awkward to assemble or use. Review the connector with its mating part, not only the unconnected socket."
+        ]
+      },
+      {
+        "heading": "Use a feature-by-feature access review",
+        "paragraphs": [
+          "For each edge connector, write down insertion direction, plug envelope, latch travel and cable exit. For fasteners, consider the screw head and intended tool. Bring in the enclosure geometry where available. These are project-specific access requirements; a library courtyard is a starting point, not evidence that every external mechanical requirement has been met.",
+          "Keep a short exception list for intentionally close components. Record the actual dimensions and the reason an exception is acceptable. A reviewer should be able to distinguish a deliberate arrangement from a forgotten clearance without relying on the designer’s memory. Avoid silently shrinking a courtyard merely to remove a warning."
+        ]
+      },
+      {
+        "heading": "Update the footprint when the part changes",
+        "paragraphs": [
+          "Check that the footprint belongs to the exact selected package. Similar part names can hide a changed body height, latch or mounting feature. A replacement that shares electrical pin positions may still require a mechanical review. Revisit the access notes whenever the manufacturer part number changes.",
+          "The next action is a dry mechanical review using the datasheet drawings and the intended enclosure. Ask a second person to describe how the plug is inserted and removed. If that sequence cannot be explained with the available space, moving a courtyard line will not solve the physical problem."
+        ]
+      }
+    ],
+    "checklist": [
+      "Distinguish body geometry from reserved space.",
+      "Check mating parts and removal access.",
+      "Document intentional clearance exceptions."
+    ],
+    "diagram": [
+      "Body outline",
+      "Courtyard space",
+      "Mating + tool access"
+    ],
+    "metaTitle": "PCB footprint courtyard vs component outline | BuildPCBs"
+  },
+  {
+    "slug": "silkscreen-versus-assembly-drawing",
+    "title": "Silkscreen versus assembly drawing: keep instructions readable",
+    "description": "Put useful markings on the physical board and retain full component identification in the assembly drawing when the board surface is crowded.",
+    "primaryQuery": "PCB silkscreen vs assembly drawing",
+    "intent": "Allocate physical markings and assembly information; current tutorial only mentions silkscreen overlap.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Allocate physical markings and assembly information; current tutorial only mentions silkscreen overlap.",
+    "editorialDate": "2026-12-16",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "KiCad silkscreen conventions",
+        "https://klc.kicad.org/footprint/f5/f5.1/"
+      ],
+      [
+        "KiCad fabrication conventions",
+        "https://klc.kicad.org/footprint/f5/f5.2/"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "The board and the drawing have different readers",
+        "paragraphs": [
+          "Silkscreen is printed on the PCB surface to help identify and orient components. Fabrication layers can retain component outlines and other information used in an assembly drawing. A crowded board does not need to carry every detail at the same size, but the assembly package still needs an unambiguous way to locate each fitted part.",
+          "Consider a small board whose resistor references sit underneath the resistor bodies. Those labels may help an unassembled-board review but disappear after fitting. Decide which identifiers must be readable during inspection, connector use and repair. Keep the complete placement reference in the drawing rather than assuming hidden text solves all three needs."
+        ]
+      },
+      {
+        "heading": "Review the final plotted markings",
+        "paragraphs": [
+          "Inspect the exported legend with the mask openings visible. Text that crosses an exposed pad may be removed or become unreadable during fabrication. Do not judge a label only in the editor with every layer enabled: the viewer may be showing fabrication text that will never be printed on the board.",
+          "Make a short list of the markings that matter physically: connector identification, clear orientation cues and the board revision where appropriate. Check them at the intended production scale. Text that looks generous on a large monitor can become illegible on the finished object. Use the chosen fabricator’s actual print limits rather than a remembered minimum."
+        ]
+      },
+      {
+        "heading": "Keep orientation evidence consistent",
+        "paragraphs": [
+          "The drawing, footprint and physical orientation marks should tell the same story. A relocated reference must not be mistaken for an orientation indicator. Use a clear pin-one or polarity cue appropriate to the selected component, and verify it against that part’s documentation.",
+          "Before release, ask a reviewer to locate one ordinary resistor and one orientation-sensitive component using only the assembly drawing. Then ask which markings remain visible on the assembled board. If either task needs an explanation outside the package, improve the drawing or the physical labels before approval."
+        ]
+      }
+    ],
+    "checklist": [
+      "Identify markings that must remain visible after assembly.",
+      "Review actual silkscreen output against exposed copper.",
+      "Retain a complete assembly reference drawing."
+    ],
+    "diagram": [
+      "Printed legend",
+      "Full assembly drawing",
+      "Consistent orientation"
+    ],
+    "metaTitle": "PCB silkscreen vs assembly drawings | BuildPCBs"
+  },
+  {
+    "slug": "pcb-outline-cutout-manufacturing-data",
+    "title": "PCB outline and cut-outs: make the intended shape explicit",
+    "description": "Review the actual external profile and internal openings in fabrication data, with dimensions, tolerances and clear plating instructions.",
+    "primaryQuery": "PCB outline cutout manufacturing data",
+    "intent": "Resolve contour ambiguity instead of repeating how to draw a board during placement.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Resolve contour ambiguity instead of repeating how to draw a board during placement.",
+    "editorialDate": "2026-12-17",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "Eurocircuits mechanical layer guidance",
+        "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/mechanical-layer/"
+      ],
+      [
+        "KiCad Gerber viewer",
+        "https://docs.kicad.org/9.0/en/gerbview/gerbview.html"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Distinguish the shape from its annotations",
+        "paragraphs": [
+          "A manufacturer needs the intended board contour and internal openings, not an assortment of plausible rectangles. Eurocircuits’ mechanical-layer guidance asks for the exact profile, cut-out positions, dimensions and special tolerances. Confirm your selected fabricator’s accepted representation rather than sending a machining toolpath you have guessed yourself.",
+          "An enclosure drawing may show the PCB, lid and a clearance boundary together. Only one of those outlines is the board to fabricate. Label supporting drawings and keep the production profile unambiguous. If two conflicting contours remain in the order archive, a verbal note saying “the obvious one” is not an adequate release instruction."
+        ]
+      },
+      {
+        "heading": "Inspect the exported shape independently",
+        "paragraphs": [
+          "Open the actual fabrication files in a viewer. Isolate the profile and identify every internal opening. Compare width, height and the location of one asymmetric feature with the mechanical drawing. This makes a mirrored or obsolete contour easier to spot than viewing a symmetric rectangle alone.",
+          "For a hypothetical board with a rectangular interior opening, inspect whether the required corner shape is manufacturable with the supplier’s process. Do not promise a perfectly sharp internal corner without agreement. Record the needed fit and let the fabricator confirm how it can be produced."
+        ]
+      },
+      {
+        "heading": "Resolve holes, slots and plating explicitly",
+        "paragraphs": [
+          "A round mounting hole, an elongated slot and a large cut-out may require different data treatment. State whether a feature is plated when that matters. Keep the drill and profile data consistent with the dimensioned drawing, and ask the supplier to resolve any uncertain interpretation before fabrication.",
+          "The useful final exercise is to trace the complete outside edge and then point to every hole or opening on the drawing. Each should have one clear representation and purpose in the submitted package. If a later mechanical change moves a cut-out, replace the whole affected release package so the order does not combine old shape data with new copper."
+        ]
+      }
+    ],
+    "checklist": [
+      "Identify the single authoritative external contour.",
+      "Compare dimensions and every internal opening.",
+      "Confirm special tolerances, plating and corner requirements."
+    ],
+    "diagram": [
+      "External contour",
+      "Internal openings",
+      "Agreed mechanical fit"
+    ],
+    "metaTitle": "PCB outlines and internal cut-outs | BuildPCBs"
+  },
+  {
+    "slug": "refill-copper-zones-before-gerber-export",
+    "title": "Refill copper zones before exporting PCB manufacturing files",
+    "description": "A zone boundary is not the final copper. Review refilled zones and the resulting Gerbers after the last layout change.",
+    "primaryQuery": "KiCad refill copper zones before Gerber export",
+    "intent": "Address stale calculated copper after edits; tutorial covers ground-plane purpose but not export freshness.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Address stale calculated copper after edits; tutorial covers ground-plane purpose but not export freshness.",
+    "editorialDate": "2026-12-18",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "KiCad 9 zone filling and plot checks",
+        "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html"
+      ],
+      [
+        "KiCad Gerber viewer",
+        "https://docs.kicad.org/9.0/en/gerbview/gerbview.html"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "The boundary is not the manufactured copper",
+        "paragraphs": [
+          "In KiCad, a zone outline defines where a copper area can be filled. The actual copper is calculated around other objects and clearances. Moving an object or changing a zone can require a refill; inspecting a boundary alone does not establish what will appear in the output.",
+          "Suppose a connector moves just before release. The routing may look reasonable, yet the final copper around its pads still needs review. Treat this as a changed manufacturing result, not merely a tidier drawing. The same caution applies to edits near a narrow passage where a filled area might become disconnected."
+        ]
+      },
+      {
+        "heading": "Use a repeatable last-edit sequence",
+        "paragraphs": [
+          "After the last intended edit, refill zones, inspect the changed area and run the relevant design-rule checks. KiCad 9 also provides a plot option to check zone fills before generating outputs. Keep that safeguard enabled where appropriate instead of relying on remembering every edit that might affect a fill.",
+          "Do not stop at the absence of an error message. Look at the connection you intended: is the pad actually connected to the expected copper, and does the result agree with the design requirements? Automated geometry checks and a purposeful visual review answer different questions. Neither turns a ground-coloured shape into proof of electrical performance."
+        ]
+      },
+      {
+        "heading": "Inspect the archive that will be sent",
+        "paragraphs": [
+          "Load the exported copper and drill files in an independent viewer such as GerbView. Start with the recently changed area, then inspect the rest of the relevant layer. Comparing the final data with an editor screenshot is useful only if both represent the same release.",
+          "If another edit becomes necessary, repeat the sequence and regenerate the package. Avoid replacing one Gerber in an old archive without considering related layers. Record the project revision and the export settings together so a later review can reproduce the manufacturing data rather than infer it from file timestamps."
+        ]
+      }
+    ],
+    "checklist": [
+      "Refill after the final layout change.",
+      "Review connectivity and run appropriate rules.",
+      "Inspect the exported copper from the release archive."
+    ],
+    "diagram": [
+      "Zone boundary",
+      "Refilled copper",
+      "Reviewed Gerber output"
+    ],
+    "metaTitle": "Refill copper zones before Gerber export | BuildPCBs"
+  },
+  {
+    "slug": "fiducials-versus-test-points",
+    "title": "PCB fiducials versus test points: similar pads, different jobs",
+    "description": "Separate optical alignment features from electrical probe contacts and confirm the assembly and test requirements before placement.",
+    "primaryQuery": "PCB fiducial vs test point",
+    "intent": "Explain optical alignment versus electrical access, absent from existing tutorial and catalogue.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Explain optical alignment versus electrical access, absent from existing tutorial and catalogue.",
+    "editorialDate": "2026-12-19",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "JLCPCB fiducials and stencil alignment",
+        "https://jlcpcb.com/help/article/how-to-include-fiducial-marks-on-an-smt-stencil"
+      ],
+      [
+        "JLCPCB fiducial and test-pad distinction",
+        "https://jlcpcb.com/blog/pcb-fiducials"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Ask what the equipment must recognise",
+        "paragraphs": [
+          "A fiducial gives assembly equipment an optical reference. A test point gives a probe access to an electrical signal or net. Both can appear as exposed copper, but their purpose, location and acceptance criteria differ. A convenient round pad is not automatically qualified for both jobs.",
+          "An optical feature needs to remain visually recognisable in the relevant process. A probe contact needs to be reachable by the selected fixture or probe. Reusing one feature without discussing those requirements can leave the assembler expecting a clean target and the test team expecting a contact at an unsuitable location."
+        ]
+      },
+      {
+        "heading": "Get assembly and test input separately",
+        "paragraphs": [
+          "Ask the assembler what alignment features it needs on each assembled side and whether it will add features on process rails or a panel. JLCPCB’s stencil guidance explicitly ties fiducial needs to the equipment and alignment method. Do not turn one supplier’s example dimensions or count into a universal rule for all assembly lines.",
+          "Ask the test owner which nets need access, from which side and at what point in the process. Record those answers beside the feature list. A test pad that is accessible on the bare PCB may be blocked by a fitted connector or enclosure later. Check the stage at which it must actually be used."
+        ]
+      },
+      {
+        "heading": "Keep the two feature lists recognisable",
+        "paragraphs": [
+          "Use distinct designators or clear drawing notes for optical and electrical features. Confirm each appears correctly in the relevant exported layers and drawings. Do not add ordinary component-placement instructions to a non-component feature unless the assembler requires that representation.",
+          "For a small prototype, make two lists: machine alignment references and required probe contacts. Walk through them with the assembly drawing. If a pad appears in both, document the agreement that makes the shared use acceptable. Otherwise keep the functions separate and preserve the access each process needs."
+        ]
+      }
+    ],
+    "checklist": [
+      "List optical alignment and electrical access separately.",
+      "Confirm requirements with the actual assembler and test owner.",
+      "Review access after assembly, not only on bare copper."
+    ],
+    "diagram": [
+      "Fiducial: optical",
+      "Test point: electrical",
+      "Different acceptance checks"
+    ],
+    "metaTitle": "PCB fiducials vs electrical test points | BuildPCBs"
+  },
+  {
+    "slug": "bom-value-versus-manufacturer-part-number",
+    "title": "BOM value versus manufacturer part number: avoid ambiguous sourcing",
+    "description": "A resistor value or package code does not identify an exact orderable part. Record full manufacturer numbers and review alternatives against the design.",
+    "primaryQuery": "BOM value vs manufacturer part number",
+    "intent": "Resolve component identity and substitution scope rather than generic BOM generation or the DNP configuration decision.",
+    "closestCurrentContent": "/blog/how-to-design-a-pcb",
+    "noveltyReason": "Resolve component identity and substitution scope rather than generic BOM generation or the DNP configuration decision.",
+    "editorialDate": "2026-12-20",
+    "published": "2026-12-20",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "JLCPCB BOM field guidance",
+        "https://jlcpcb.com/blog/bulletproof-bom-pcb-assembly"
+      ],
+      [
+        "JLCPCB assembly file requirements",
+        "https://jlcpcb.com/blog/printed-circuit-board-assembly/"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "A value describes only part of the requirement",
+        "paragraphs": [
+          "A value such as 10 kΩ describes resistance. A package code describes a physical format. Neither alone identifies every electrical, mechanical and purchasing requirement. A manufacturer name and full manufacturer part number identify the intended part much more precisely; a distributor’s stock number is a separate identifier.",
+          "Imagine two rows both labelled “100 nF, 0603”. They could refer to different voltage ratings or dielectric characteristics. Grouping them because the visible values match can conceal an intentional distinction. Keep each row tied to the exact design requirement and the references it serves."
+        ]
+      },
+      {
+        "heading": "Make the purchasing row traceable",
+        "paragraphs": [
+          "A useful review row includes reference designators, quantity per board, value, footprint, manufacturer and full part number. JLCPCB’s BOM guidance lists these fields for clear sourcing. Keep any supplier catalogue code in its own column so nobody mistakes an internal or distributor identifier for the manufacturer’s number.",
+          "Count the listed designators and compare them with the quantity. Then check that the footprint and component drawing correspond to the selected part. Preserve meaningful suffixes in the full orderable number; do not shorten a long identifier just because the prefix looks familiar. Confirm the actual datasheet and ordering information for that manufacturer."
+        ]
+      },
+      {
+        "heading": "Treat an alternative as a review decision",
+        "paragraphs": [
+          "A proposed substitute needs an identified reviewer and a clear record of the properties checked. The required comparison depends on the circuit; it can include ratings, tolerance, package, pinout and operating conditions. Availability alone is not evidence that a replacement is acceptable.",
+          "For the next release, select one ordinary passive row and one integrated circuit row and trace them from schematic reference to BOM to exact datasheet. Record any approved alternatives explicitly. This exercise exposes ambiguous identities before a sourcing question becomes an urgent assembly decision."
+        ]
+      }
+    ],
+    "checklist": [
+      "Keep value, footprint, manufacturer and MPN separate.",
+      "Reconcile designator counts with per-board quantity.",
+      "Record reviewed alternatives rather than implied equivalence."
+    ],
+    "diagram": [
+      "Electrical value",
+      "Exact orderable MPN",
+      "Reviewed alternatives"
+    ],
+    "metaTitle": "BOM value vs manufacturer part number | BuildPCBs"
+  }
+]

@@ -1,3 +1,4 @@
+import { NewBlogList } from "@/components/BlogRollout";
 import Link from "@/lib/Link";
 import { Clock, Calendar } from "lucide-react";
 import type { Metadata } from "@/types/metadata";
@@ -98,6 +99,7 @@ const BlogPage = () => {
           </p>
         </div>
 
+        <NewBlogList />
         <div className="lg:flex lg:space-x-8">
           {/* Main content (80%) */}
           <div className="lg:w-4/5">

@@ -1,3 +1,6 @@
+import { articleForPath } from "@/content/blog";
+import { RolloutArticle } from "@/components/BlogRollout";
+import { applyBlogHead } from "@/lib/blogHead";
 import { useEffect, useState, type ComponentType } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -63,7 +66,13 @@ export default function App() {
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    applyBlogHead(pathname);
+  }, [pathname]);
+
+  const post = articleForPath(pathname);
   const Page =
+    (post ? () => <RolloutArticle post={post} /> : undefined) ??
     routes[pathname] ??
     (pathname.startsWith("/blog/") ? BlogPostPage : NotFound);
 
