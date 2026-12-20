@@ -425,6 +425,26 @@
         "sharedFiveWordFraction": 0.0036,
         "intentReview": "Distinct PCB fabrication/assembly review decision; no competing primary query in completed batches."
       }
-    ]
-  }
+    ],
+    "publicResult": {
+      "mode": "live",
+      "newArticles": 10,
+      "visibleParagraphsVerified": 60,
+      "rssItems": 11,
+      "sitemapURLs": 22,
+      "internalDestinations": 10,
+      "maxSharedFiveWordShingleFraction": 0,
+      "existingBodies": "unchanged",
+      "passed": true
+    }
+  },
+  "contentCommit": "88f9d7f72f3660c1fcc6abcc2465f30fb07d2021",
+  "deployment": {
+    "id": "5d42f441-07ed-4502-a6b0-16d61852448e",
+    "url": "https://5d42f441.buildpcbs-web.pages.dev",
+    "method": "Established Git-triggered Cloudflare Pages production main workflow",
+    "status": "success",
+    "confirmedCanonical": true
+  },
+  "status": "ten-new-articles-live-verified"
 }
