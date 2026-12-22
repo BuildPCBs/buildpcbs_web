@@ -1,0 +1,87 @@
+{
+  "site": "BuildPCBs",
+  "slug": "pcb-board-count-versus-panel-count",
+  "title": "Board count and panel count are different order quantities",
+  "primaryQuery": "PCB board quantity vs panel quantity order",
+  "description": "State how many individual boards and how many manufacturing panels an order requires. Reconcile the copies per panel before comparing a fabrication quote.",
+  "intro": "Write the required number of finished individual boards and the intended number of panels separately. A panel carrying several copies of one board is not a single finished unit. The quote needs to identify which quantity its price and delivery promise refer to.",
+  "sections": [
+    {
+      "heading": "Show the simple arithmetic",
+      "text": "In an illustrative layout with four identical boards per panel, five panels contain twenty board positions. That calculation identifies positions, not a guarantee of twenty accepted finished units. State the required accepted quantity and ask the supplier how its quote treats process allowances and acceptance."
+    },
+    {
+      "heading": "Separate a design from its copies",
+      "text": "A panel containing four copies of one design is different from one containing four different designs. Identify the design revision and the number of each design. Similar outer dimensions do not make different circuit designs interchangeable in the order or assembly instructions."
+    },
+    {
+      "heading": "Clarify the delivered form",
+      "text": "Ask whether delivery is as intact panels or separated boards, and which form assembly needs. Keep rails, tooling areas and the panel drawing with the approved production package where applicable. Confirm the supplier’s required layout and separation process instead of inventing a universal panel rule."
+    },
+    {
+      "heading": "Compare the quote on the same basis",
+      "text": "Put copies per panel, panel quantity, required accepted boards and delivered form beside the quoted scope. If a change alters copies per panel, recalculate the board total and review the order. Ask BuildPCBs to clarify unresolved units before approving the fabrication package."
+    }
+  ],
+  "action": "Write “individual boards”, “copies per panel” and “panels” as three labelled quantities on the order review.",
+  "closestCurrentContent": "PCB outline and cut-out guide; PCB design tutorial",
+  "noveltyReason": "Existing manufacturing exports and outline checks do not define commercial order units or distinguish accepted boards from panel positions.",
+  "intent": "PCB board quantity vs panel quantity order",
+  "sources": [],
+  "date": "2026-12-22",
+  "publicationPrecision": "day",
+  "status": "ready-for-one-production-publication-attempt",
+  "authoring": "Original practical guidance; examples illustrative; no invented product capabilities or results.",
+  "sourceBase": "e7731d2ab015c8eb27e072deb832c2d5900289af",
+  "image": "/blog-diagrams/pcb-board-count-versus-panel-count.svg",
+  "initialBatchPreserved": true,
+  "noveltyVerification": {
+    "corporaRead": 186,
+    "closestShingleCorpus": "/private/tmp/techie-catalogue.json",
+    "eightWordOverlapFraction": 0.0,
+    "semanticReview": "Existing manufacturing exports and outline checks do not define commercial order units or distinguish accepted boards from panel positions."
+  },
+  "checks": {
+    "nativeBuild": "passed",
+    "nativeLocalRenderedDocument": {
+      "site": "BuildPCBs",
+      "mode": "native local build",
+      "slug": "pcb-board-count-versus-panel-count",
+      "status": "verified",
+      "url": "https://buildpcbs.com/blog/pcb-board-count-versus-panel-count/",
+      "path": "/blog/pcb-board-count-versus-panel-count/",
+      "feed": "/rss.xml",
+      "bodyParagraphs": 6,
+      "published": "2026-12-22",
+      "uniqueRSSItem": true,
+      "realImage": true,
+      "index": true,
+      "sitemap": true,
+      "meta": true,
+      "internalLinks": [
+        "/blog/"
+      ]
+    },
+    "nativePhoneAndDesktop": {
+      "site": "BuildPCBs",
+      "mode": "local",
+      "renders": [
+        {
+          "width": 390,
+          "fullBody": true,
+          "metadata": true,
+          "noOverflow": true
+        },
+        {
+          "width": 1440,
+          "fullBody": true,
+          "metadata": true,
+          "noOverflow": true
+        }
+      ],
+      "status": "passed"
+    },
+    "dayPrecisionRSS": "new item uses dc:date; existing items untouched"
+  },
+  "finalProductionRecord": "output/website-blog-rollout/daily-2026-12-22/buildpcbs-public-verification.json"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "pcb-board-count-versus-panel-count",
+    "title": "Board count and panel count are different order quantities",
+    "description": "State how many individual boards and how many manufacturing panels an order requires. Reconcile the copies per panel before comparing a fabrication quote.",
+    "primaryQuery": "PCB board quantity vs panel quantity order",
+    "intent": "PCB board quantity vs panel quantity order",
+    "closestCurrentContent": "PCB outline and cut-out guide; PCB design tutorial",
+    "noveltyReason": "Existing manufacturing exports and outline checks do not define commercial order units or distinguish accepted boards from panel positions.",
+    "editorialDate": "2026-12-22",
+    "published": "2026-12-22",
+    "author": "BuildPCBs",
+    "sources": [],
+    "sections": [
+      {
+        "heading": "Define the order quantities",
+        "paragraphs": [
+          "Write the required number of finished individual boards and the intended number of panels separately. A panel carrying several copies of one board is not a single finished unit. The quote needs to identify which quantity its price and delivery promise refer to."
+        ]
+      },
+      {
+        "heading": "Show the simple arithmetic",
+        "paragraphs": [
+          "In an illustrative layout with four identical boards per panel, five panels contain twenty board positions. That calculation identifies positions, not a guarantee of twenty accepted finished units. State the required accepted quantity and ask the supplier how its quote treats process allowances and acceptance."
+        ]
+      },
+      {
+        "heading": "Separate a design from its copies",
+        "paragraphs": [
+          "A panel containing four copies of one design is different from one containing four different designs. Identify the design revision and the number of each design. Similar outer dimensions do not make different circuit designs interchangeable in the order or assembly instructions."
+        ]
+      },
+      {
+        "heading": "Clarify the delivered form",
+        "paragraphs": [
+          "Ask whether delivery is as intact panels or separated boards, and which form assembly needs. Keep rails, tooling areas and the panel drawing with the approved production package where applicable. Confirm the supplier’s required layout and separation process instead of inventing a universal panel rule."
+        ]
+      },
+      {
+        "heading": "Compare the quote on the same basis",
+        "paragraphs": [
+          "Put copies per panel, panel quantity, required accepted boards and delivered form beside the quoted scope. If a change alters copies per panel, recalculate the board total and review the order. Ask BuildPCBs to clarify unresolved units before approving the fabrication package."
+        ]
+      }
+    ],
+    "checklist": [
+      "Write “individual boards”, “copies per panel” and “panels” as three labelled quantities on the order review."
+    ],
+    "diagram": [
+      "Individual boards",
+      "Copies per panel",
+      "Panel quantity"
+    ],
+    "metaTitle": "Board count and panel count are different order quantities | BuildPCBs",
+    "relatedSlugs": [
+      "dnp-components-bom-placement-files"
+    ]
+  }
+]

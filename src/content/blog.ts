@@ -1,6 +1,7 @@
+import dailyPosts from './blog-daily.json';
 import initialRollout from './blog-rollout.json';
 // Keep the finite initial batch stable. Add later daily posts in a separate module.
-export const blogPosts = [...initialRollout];
+export const blogPosts = [...dailyPosts, ...initialRollout];
 export type BlogPost = (typeof blogPosts)[number];
 export const articlePath = (slug: string) => `/blog/${slug}/`;
 export const displayDate = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
