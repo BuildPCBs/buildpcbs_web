@@ -1,0 +1,90 @@
+{
+  "site": "BuildPCBs",
+  "slug": "pcb-board-thickness-versus-copper-weight",
+  "title": "PCB Thickness and Copper Weight Are Separate Specifications",
+  "primaryQuery": "PCB board thickness vs copper weight",
+  "intent": "PCB board thickness vs copper weight",
+  "description": "Specify finished PCB thickness separately from layer copper. Clarify the supplier’s base-versus-finished copper definition before approving the stack-up.",
+  "intro": "Finished board thickness describes the board assembly’s mechanical thickness. Copper weight or copper thickness describes a conductive layer. They are related through the stack-up, but one field cannot replace the other when preparing a fabrication order.",
+  "sections": [
+    {
+      "heading": "Separate the mechanical and layer requirements",
+      "text": "An enclosure slot or connector can depend on the finished board thickness. Copper belongs in the layer specification. Keep both requirements visible rather than describing an order only as a “thick board” or assuming heavier copper establishes the required mechanical fit."
+    },
+    {
+      "heading": "Check what the copper label means",
+      "text": "Eurocircuits distinguishes base copper from the finished copper after manufacturing. Its guidance also explains the traditional weight-per-area notation, such as ounces per square foot. That notation is not the total mass of the board. Ask which definition the supplier uses for each relevant layer."
+    },
+    {
+      "heading": "Review the complete stack-up",
+      "text": "A stack-up identifies conductive layers and insulating materials together. Confirm the finished-thickness target and applicable tolerance with the supplier, along with the copper specification. Do not copy a tolerance or manufacturing allowance from another fabricator as though it automatically applies to the current order."
+    },
+    {
+      "heading": "Keep the release package consistent",
+      "text": "For an illustrative revision review, compare the order fields, stack-up drawing and mechanical drawing. If a copper requirement changes, ask the designer and fabricator whether other dimensions or manufacturing details need revision. Record the accepted stack-up rather than silently changing one field while keeping an older drawing."
+    }
+  ],
+  "action": "Put finished thickness and each layer’s copper requirement on separate lines in the fabrication review.",
+  "closestCurrentContent": "Finished-hole versus drill-size guide; PCB design tutorial",
+  "noveltyReason": "Existing guides address hole dimensions, outlines and manufacturing exports. They do not distinguish finished mechanical thickness from base and finished layer copper.",
+  "sources": [
+    {
+      "title": "Eurocircuits: copper thickness definitions",
+      "url": "https://www.eurocircuits.com/technical-guidelines/understanding-manufacturing-tolerances-on-a-pcb/tolerances-on-copper-thickness/"
+    }
+  ],
+  "date": "2026-12-23",
+  "publicationPrecision": "day",
+  "status": "ready-for-one-production-publication-attempt",
+  "sourceBase": "a4cfd89824cb1e70c19f151f2490eb83a8a9de76",
+  "sourceBodyAudit": "Read the complete unchanged source catalogue and cached full-body audits; verified current public index/feed/sitemap. Closest coverage and distinct intent recorded.",
+  "finalProductionRecord": "output/website-blog-rollout/daily-2026-12-23/buildpcbs-public-verification.json",
+  "noveltyVerification": {
+    "corporaRead": 189,
+    "closestShingleCorpus": "/private/tmp/techie-catalogue.json",
+    "eightWordOverlapFraction": 0.0,
+    "semanticReview": "Existing guides address hole dimensions, outlines and manufacturing exports. They do not distinguish finished mechanical thickness from base and finished layer copper."
+  },
+  "checks": {
+    "nativeBuild": "passed",
+    "nativeLocalRenderedDocument": {
+      "site": "BuildPCBs",
+      "mode": "native local build",
+      "slug": "pcb-board-thickness-versus-copper-weight",
+      "status": "verified",
+      "url": "https://buildpcbs.com/blog/pcb-board-thickness-versus-copper-weight/",
+      "path": "/blog/pcb-board-thickness-versus-copper-weight/",
+      "feed": "/rss.xml",
+      "bodyParagraphs": 6,
+      "published": "2026-12-23",
+      "uniqueRSSItem": true,
+      "realImage": true,
+      "index": true,
+      "sitemap": true,
+      "meta": true,
+      "internalLinks": [
+        "/blog/"
+      ]
+    },
+    "nativePhoneAndDesktop": {
+      "site": "BuildPCBs",
+      "mode": "local",
+      "renders": [
+        {
+          "width": 390,
+          "fullBody": true,
+          "metadata": true,
+          "noOverflow": true
+        },
+        {
+          "width": 1440,
+          "fullBody": true,
+          "metadata": true,
+          "noOverflow": true
+        }
+      ],
+      "status": "passed"
+    },
+    "dayPrecisionRSS": "new item uses dc:date; existing items untouched"
+  }
+}
