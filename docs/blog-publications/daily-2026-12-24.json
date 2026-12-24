@@ -1,0 +1,57 @@
+{
+  "site": "BuildPCBs",
+  "slug": "ipc-d-356-netlist-fabrication-review",
+  "title": "Include the Test Netlist in the Fabrication Review",
+  "primaryQuery": "IPC D 356 netlist vs Gerber fabrication electrical test",
+  "intent": "IPC D 356 netlist vs Gerber fabrication electrical test",
+  "description": "Ask which electrical-test netlist the fabricator accepts, generate it from the approved PCB revision and keep it with the matching production package.",
+  "intro": "Ask the fabricator whether it requires an IPC-D-356 netlist for its electrical-test workflow. Treat the requested netlist as a named release output, alongside the matching fabrication data. Supplying a file does not, by itself, establish that a test has been performed or passed.",
+  "sections": [
+    {
+      "heading": "Identify the purpose of each output",
+      "text": "Manufacturing plots describe the board’s physical layer data. An electrical-test netlist represents expected connectivity for the receiving workflow. Confirm the supplier’s accepted outputs instead of assuming that every file format or CAM process uses the same information in the same way."
+    },
+    {
+      "heading": "Export from the approved board revision",
+      "text": "KiCad 9’s PCB Editor documentation lists IPC-D-356 netlists among its additional fabrication outputs. Use the supported export procedure for your tool version. Generate the netlist from the approved board data, rather than taking a similarly named file from an earlier release folder."
+    },
+    {
+      "heading": "Reconcile a changed connection",
+      "text": "For an illustrative revision, a connector pin has been reassigned before release. Check that the final board, the production files and the requested netlist all come from that approved revision. A matching filename prefix is not enough evidence that the exported connectivity was refreshed."
+    },
+    {
+      "heading": "Ask what evidence returns with the job",
+      "text": "Agree what electrical-test information the fabricator supplies and how an exception is reported. Keep that evidence with the order’s revision record. A connectivity test is one defined manufacturing check; it does not replace the design review or prove that the assembled product performs every intended function."
+    }
+  ],
+  "action": "Add the requested test-netlist format and board revision to the release checklist before uploading the package.",
+  "closestCurrentContent": "DNP/BOM/placement reconciliation; outline guide; PCB design tutorial",
+  "noveltyReason": "Existing release checks reconcile assembly selection and mechanical layers. They do not explain the separate electrical-test netlist or matching its connectivity to the released board.",
+  "sources": [
+    {
+      "title": "KiCad 9 PCB Editor: additional fabrication outputs",
+      "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#_additional_fabrication_outputs"
+    }
+  ],
+  "date": "2026-12-24",
+  "publicationPrecision": "day",
+  "status": "ready-for-one-authorized-publishing-attempt",
+  "sourceBase": "8f7a17f0275b2d8cbb44d35c10b7f216fb34d578",
+  "automationId": "cec90e4f-5651-4ddb-bce5-0ec085e380b7",
+  "noveltyVerification": {
+    "site": "BuildPCBs",
+    "corporaRead": 121,
+    "maxEightWordOverlapFraction": 0.0,
+    "closestLexicalCorpus": "output/website-blog-rollout/daily-2026-12-23/roadsmart-nigeria-catalogue.json",
+    "closestExistingCoverage": "DNP/BOM/placement reconciliation; outline guide; PCB design tutorial",
+    "semanticDistinctGap": "Existing release checks reconcile assembly selection and mechanical layers. They do not explain the separate electrical-test netlist or matching its connectivity to the released board.",
+    "status": "passed"
+  },
+  "verification": {
+    "nativeBuild": "passed",
+    "renderedLocalBodyAndMetadata": "passed at 390 and 1440px",
+    "canonicalSchemaFeedIndexSitemapImage": "passed",
+    "priorContentAndOperationalSource": "preserved",
+    "productionProof": "Shared rollout registry daily-2026-12-24 result; source commit alone is not publication confirmation."
+  }
+}

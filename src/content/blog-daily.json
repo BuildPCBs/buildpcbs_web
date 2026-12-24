@@ -1,5 +1,67 @@
 [
   {
+    "slug": "ipc-d-356-netlist-fabrication-review",
+    "title": "Include the Test Netlist in the Fabrication Review",
+    "description": "Ask which electrical-test netlist the fabricator accepts, generate it from the approved PCB revision and keep it with the matching production package.",
+    "primaryQuery": "IPC D 356 netlist vs Gerber fabrication electrical test",
+    "intent": "IPC D 356 netlist vs Gerber fabrication electrical test",
+    "closestCurrentContent": "DNP/BOM/placement reconciliation; outline guide; PCB design tutorial",
+    "noveltyReason": "Existing release checks reconcile assembly selection and mechanical layers. They do not explain the separate electrical-test netlist or matching its connectivity to the released board.",
+    "editorialDate": "2026-12-24",
+    "published": "2026-12-24",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "KiCad 9 PCB Editor: additional fabrication outputs",
+        "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#_additional_fabrication_outputs"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Include the electrical-test information",
+        "paragraphs": [
+          "Ask the fabricator whether it requires an IPC-D-356 netlist for its electrical-test workflow. Treat the requested netlist as a named release output, alongside the matching fabrication data. Supplying a file does not, by itself, establish that a test has been performed or passed."
+        ]
+      },
+      {
+        "heading": "Identify the purpose of each output",
+        "paragraphs": [
+          "Manufacturing plots describe the board’s physical layer data. An electrical-test netlist represents expected connectivity for the receiving workflow. Confirm the supplier’s accepted outputs instead of assuming that every file format or CAM process uses the same information in the same way."
+        ]
+      },
+      {
+        "heading": "Export from the approved board revision",
+        "paragraphs": [
+          "KiCad 9’s PCB Editor documentation lists IPC-D-356 netlists among its additional fabrication outputs. Use the supported export procedure for your tool version. Generate the netlist from the approved board data, rather than taking a similarly named file from an earlier release folder."
+        ]
+      },
+      {
+        "heading": "Reconcile a changed connection",
+        "paragraphs": [
+          "For an illustrative revision, a connector pin has been reassigned before release. Check that the final board, the production files and the requested netlist all come from that approved revision. A matching filename prefix is not enough evidence that the exported connectivity was refreshed."
+        ]
+      },
+      {
+        "heading": "Ask what evidence returns with the job",
+        "paragraphs": [
+          "Agree what electrical-test information the fabricator supplies and how an exception is reported. Keep that evidence with the order’s revision record. A connectivity test is one defined manufacturing check; it does not replace the design review or prove that the assembled product performs every intended function."
+        ]
+      }
+    ],
+    "checklist": [
+      "Add the requested test-netlist format and board revision to the release checklist before uploading the package."
+    ],
+    "diagram": [
+      "Board revision",
+      "Test netlist",
+      "Matched release"
+    ],
+    "metaTitle": "Include the Test Netlist in the Fabrication Review | BuildPCBs",
+    "relatedSlugs": [
+      "pcb-board-thickness-versus-copper-weight"
+    ]
+  },
+  {
     "slug": "pcb-board-thickness-versus-copper-weight",
     "title": "PCB Thickness and Copper Weight Are Separate Specifications",
     "description": "Specify finished PCB thickness separately from layer copper. Clarify the supplier’s base-versus-finished copper definition before approving the stack-up.",
