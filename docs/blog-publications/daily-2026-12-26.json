@@ -1,0 +1,57 @@
+{
+  "site": "BuildPCBs",
+  "slug": "through-blind-buried-via-layer-span",
+  "title": "Through, Blind and Buried Vias: Specify the Layer Span",
+  "primaryQuery": "through blind buried via layer span fabrication review",
+  "intent": "Fabrication preparation: identify a via layer span and confirm it with the accepted manufacturer build-up.",
+  "description": "Identify the layers each via spans and reconcile them with the accepted PCB stack-up. A hole diameter alone does not define a blind or buried via requirement.",
+  "intro": "A via’s layer span is a separate fabrication requirement from its hole diameter. A through via spans the board stack, a blind via links a surface layer with an internal layer, and a buried via stays between internal layers. Make the intended layers explicit before asking a fabricator to accept the design.",
+  "sections": [
+    {
+      "heading": "Name the connected layers",
+      "text": "Use the layer names and numbering of the actual release stack-up. For an illustrative multilayer review, a connection labelled outer layer to inner layer should identify which outer and inner layers are intended. A circle on an outer copper view cannot communicate every internal start and end layer by itself."
+    },
+    {
+      "heading": "Check the manufacturing route with the fabricator",
+      "text": "Eurocircuits distinguishes through, blind and buried structures and explains that partial-stack vias involve different manufacturing stages. Ask the selected fabricator to confirm the proposed spans against its accepted build-up and process. A CAD tool allowing a via type does not establish that the receiving production service supports that particular arrangement."
+    },
+    {
+      "heading": "Separate span from surface treatment",
+      "text": "Whether a via reaches the surface and whether an opening is covered or filled are different questions. Eurocircuits describes tenting, plugging and filling separately from the three primary via types. Record any required treatment independently; do not use the word covered as a substitute for identifying the layers a via connects."
+    },
+    {
+      "heading": "Resolve a changed layer before release",
+      "text": "Suppose a board revision moves a signal connection from one internal layer to another. Review the affected via definitions, accepted stack-up and relevant fabrication outputs together. Ask the reviewer to point to the start and end of each requested via group before the order is approved. Keep unresolved supplier questions visible rather than describing the design only as multilayer."
+    }
+  ],
+  "action": "Add the start layer, end layer and fabricator acceptance reference beside each non-through via group in the release review.",
+  "closestCurrentContent": "Finished-hole/tool-size guide; PCB/copper thickness guide; fabrication netlist review; original design tutorial",
+  "noveltyReason": "Existing bodies discuss hole size, stack-up thickness, routing and connectivity outputs. None explains through/blind/buried layer spans and their separate manufacturing acceptance and treatment fields.",
+  "sources": [
+    {
+      "title": "Eurocircuits: via types and covering techniques",
+      "url": "https://www.eurocircuits.com/tips-tricks/covering-vias/"
+    }
+  ],
+  "date": "2026-12-26",
+  "publicationPrecision": "day",
+  "status": "ready-for-one-authorized-publishing-attempt",
+  "sourceBase": "caf4c4a969d70611917c4c9bce1849a02cfd371c",
+  "automationId": "cec90e4f-5651-4ddb-bce5-0ec085e380b7",
+  "noveltyVerification": {
+    "site": "BuildPCBs",
+    "corporaRead": 779,
+    "maxEightWordOverlapFraction": 0.0,
+    "closestLexicalCorpus": null,
+    "closestExistingCoverage": "Finished-hole/tool-size guide; PCB/copper thickness guide; fabrication netlist review; original design tutorial",
+    "semanticDistinctGap": "Existing bodies discuss hole size, stack-up thickness, routing and connectivity outputs. None explains through/blind/buried layer spans and their separate manufacturing acceptance and treatment fields.",
+    "status": "passed"
+  },
+  "verification": {
+    "nativeBuild": "passed",
+    "renderedLocalBodyAndMetadata": "passed at 390 and 1440px",
+    "canonicalSchemaFeedIndexSitemapImage": "passed",
+    "priorContentAndOperationalSource": "preserved",
+    "productionProof": "Shared rollout registry daily-2026-12-26 result; source commit alone is not publication confirmation."
+  }
+}

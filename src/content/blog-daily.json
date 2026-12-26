@@ -1,5 +1,67 @@
 [
   {
+    "slug": "through-blind-buried-via-layer-span",
+    "title": "Through, Blind and Buried Vias: Specify the Layer Span",
+    "description": "Identify the layers each via spans and reconcile them with the accepted PCB stack-up. A hole diameter alone does not define a blind or buried via requirement.",
+    "primaryQuery": "through blind buried via layer span fabrication review",
+    "intent": "through blind buried via layer span fabrication review",
+    "closestCurrentContent": "Finished-hole/tool-size guide; PCB/copper thickness guide; fabrication netlist review; original design tutorial",
+    "noveltyReason": "Existing bodies discuss hole size, stack-up thickness, routing and connectivity outputs. None explains through/blind/buried layer spans and their separate manufacturing acceptance and treatment fields.",
+    "editorialDate": "2026-12-26",
+    "published": "2026-12-26",
+    "author": "BuildPCBs",
+    "sources": [
+      [
+        "Eurocircuits: via types and covering techniques",
+        "https://www.eurocircuits.com/tips-tricks/covering-vias/"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Identify the via layer span",
+        "paragraphs": [
+          "A via’s layer span is a separate fabrication requirement from its hole diameter. A through via spans the board stack, a blind via links a surface layer with an internal layer, and a buried via stays between internal layers. Make the intended layers explicit before asking a fabricator to accept the design."
+        ]
+      },
+      {
+        "heading": "Name the connected layers",
+        "paragraphs": [
+          "Use the layer names and numbering of the actual release stack-up. For an illustrative multilayer review, a connection labelled outer layer to inner layer should identify which outer and inner layers are intended. A circle on an outer copper view cannot communicate every internal start and end layer by itself."
+        ]
+      },
+      {
+        "heading": "Check the manufacturing route with the fabricator",
+        "paragraphs": [
+          "Eurocircuits distinguishes through, blind and buried structures and explains that partial-stack vias involve different manufacturing stages. Ask the selected fabricator to confirm the proposed spans against its accepted build-up and process. A CAD tool allowing a via type does not establish that the receiving production service supports that particular arrangement."
+        ]
+      },
+      {
+        "heading": "Separate span from surface treatment",
+        "paragraphs": [
+          "Whether a via reaches the surface and whether an opening is covered or filled are different questions. Eurocircuits describes tenting, plugging and filling separately from the three primary via types. Record any required treatment independently; do not use the word covered as a substitute for identifying the layers a via connects."
+        ]
+      },
+      {
+        "heading": "Resolve a changed layer before release",
+        "paragraphs": [
+          "Suppose a board revision moves a signal connection from one internal layer to another. Review the affected via definitions, accepted stack-up and relevant fabrication outputs together. Ask the reviewer to point to the start and end of each requested via group before the order is approved. Keep unresolved supplier questions visible rather than describing the design only as multilayer."
+        ]
+      }
+    ],
+    "checklist": [
+      "Add the start layer, end layer and fabricator acceptance reference beside each non-through via group in the release review."
+    ],
+    "diagram": [
+      "Start layer",
+      "End layer",
+      "Accepted build-up"
+    ],
+    "metaTitle": "Through, Blind and Buried Vias: Specify the Layer Span | BuildPCBs",
+    "relatedSlugs": [
+      "pcb-board-thickness-versus-copper-weight"
+    ]
+  },
+  {
     "slug": "ipc-d-356-netlist-fabrication-review",
     "title": "Include the Test Netlist in the Fabrication Review",
     "description": "Ask which electrical-test netlist the fabricator accepts, generate it from the approved PCB revision and keep it with the matching production package.",
